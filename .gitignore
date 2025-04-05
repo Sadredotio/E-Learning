@@ -1,0 +1,30 @@
+# Environment variables
+.env
+
+# Dependencies
+vendor/
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Uploaded files
+images/uploaded/*
+lessonsvid/*
+vedio/*
+!vedio/banner.mp4
+
+# Cache files
+*.cache
+
+# Temporary files
+*.tmp
+*.temp
+
+# System files
+.DS_Store
+Thumbs.db

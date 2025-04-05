@@ -1,0 +1,29 @@
+databases:
+  - name: lms_db
+    databaseName: lms_db
+    user: lms_user
+
+services:
+  - type: web
+    name: mypathshala
+    env: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: lms_db
+          property: host
+      - key: DB_USER
+        fromDatabase:
+          name: lms_db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: lms_db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: lms_db
+          property: database
+    buildCommand: docker build -t mypathshala .
+    startCommand: docker run -p 80:80 mypathshala
