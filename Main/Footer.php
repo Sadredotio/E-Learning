@@ -106,7 +106,7 @@
 <!-- Footer -->
 
 <footer style="background-color: #343a40; color: #f1f1f1; padding: 0px;text-align: center; position: fixed; bottom: 0; width: 100%;">
-    <p>&copy; <?php echo date("Y"); ?> MyPathshala Pvt Ltd. All rights reserved. Developed by <strong>Ashish</strong> ||
+    <p>&copy; <?php echo date("Y"); ?> MyPathshala Pvt Ltd. All rights reserved. Developed by <strong>Mantu Kumar</strong> ||
 <a href="#login" style="color:red;"data-toggle="modal" data-target="#AdminLoginModal">Admin Login</a></p>
 </footer>
 

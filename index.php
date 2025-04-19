@@ -1,82 +1,54 @@
 <!-- Navigation Start -->
- <?php
- include('./dbConnection.php');
- include('./Main/Header.php');
- ?>
+<?php
+include('./dbConnection.php');
+include('./Main/Header.php');
+?>
 
-    <!-- End Navigation -->
+<!-- End Navigation -->
 
-
-
-
-
-
-    <!-- Start vedio bg -->
-     <div class="container-fluid remove-vid-marg">
-
-     <div class=vid-parent>
+<!-- Start video background -->
+<div class="container-fluid remove-vid-marg">
+    <div class="vid-parent">
         <video playsinline autoplay muted loop>
-            <source src='vedio/banner.mp4' >
+            <source src='vedio/banner.mp4'>
         </video>
-        <div class='vid-overlay'>
-
-     </div>
-      </div>
-      <div class="vid-content">
+        <div class='vid-overlay'></div>
+    </div>
+    <div class="vid-content">
         <h1 class="my-content">Welcome to MyPathshala</h1>
-        <small class="my-content">Learn and Implement </small><br>
+        <small class="my-content">Learn and Implement</small><br>
         <?php
-         
-         if(!isset($_SESSION['is_login'])){
-          echo '<a href="#" class="btn btn-danger mt-3" data-toggle="modal" data-target="#stuRegModal">Get Started</a>';
-         }
-         else{
+        if (!isset($_SESSION['is_login'])) {
+            echo '<a href="#" class="btn btn-danger mt-3" data-toggle="modal" data-target="#stuRegModal">Get Started</a>';
+        } else {
             echo '<a class="btn btn-primary mt-3" href="Student/StudentProfile.php">My Profile</a>';
-         }
-
+        }
         ?>
+    </div>
+</div>
+<!-- End video background -->
 
+<!-- Start Banner -->
+<div class="container-fluid bg-danger txt-banner">
+    <div class="row bottom-banner">
+        <div class="col-sm">
+            <h5><i class="fas fa-book-open mr-3"></i>100+ Verified Online Courses</h5>
+        </div>
+        <div class="col-sm">
+            <h5><i class="fas fa-users mr-3"></i>Skilled Instructors</h5>
+        </div>
+        <div class="col-sm">
+            <h5><i class="fas fa-keyboard mr-3"></i>LifeTime Access</h5>
+        </div>
+        <div class="col-sm">
+            <h5><i class="fas fa-solid fa-indian-rupee-sign"></i> Refund Available**</h5>
+        </div>
+    </div>
+</div>
+<!-- End Banner -->
 
-
-
-        
-        <!-- Button to Trigger Modal form -->
-      </div>
-     </div>
-
-    <!-- End vedio bg -->
-
-
-
-
-
-
-
-
-    <!-- Start Banner -->
-     <div class="container-fluid bg-danger txt-banner">
-        <div class="row bottom-banner">
-            <div class="col-sm">
-                <h5><i class="fas fa-book-open mr-3"></i>100+ Verified Online Courses</h5>
-      </div>
-      <div class="col-sm">
-                <h5><i class="fas fa-users mr-3"></i>Skilled Instructors</h5>
-      </div>
-      <div class="col-sm">
-                <h5><i class="fas fa-keyboard mr-3"></i>LifeTime Access</h5>
-      </div>
-      <div class="col-sm">
-                <h5><i class="fas fa-solid fa-indian-rupee-sign"></i>  Refund Available**</h5>
-      </div>
-
-     </div>
-     </div>
-
-    <!-- End Banner -->
-
-
-    <!-- Popular Courses -->
-    <div class="container mt-5">
+<!-- Popular Courses -->
+<div class="container mt-5">
     <h1 class="text-center">Most Bought Courses</h1>
 
     <div class="row mt-4">
@@ -87,103 +59,86 @@
             while ($row = $res->fetch_assoc()) {
                 $course_id = $row['course_id'];
                 echo '
-                    <div class="col-md-4 mb-4">  <!-- Each card takes up 4 columns on medium screens -->
-                        <div class="card">
-                            <img src='.$row['course_image'].' class="card-img-top" alt="Course" height="200" width="200" />
-                            <div class="card-body">
-                                <h5 class="card-title">' . $row['course_name'] . '</h5>
-                                <p class="card-text">'. $row['course_desc'] .'</p>
-                
-                            </div>
-                            <div class="card-footer d-flex justify-content-between align-items-center">
-                                <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
-                                    <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
-                                    <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
-                                </p>
-                                <a class="btn btn-primary" href="CourseDetails.php? course_id='.$course_id.'">Enroll Now</a>
-                            </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="'.str_replace('..', '.', $row['course_image']).'" class="card-img-top" alt="Course" height="200" />
+                        <div class="card-body">
+                            <h5 class="card-title">' . $row['course_name'] . '</h5>
+                            <p class="card-text">'. $row['course_desc'] .'</p>
                         </div>
-                    </div>'; // End of column div
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
+                                <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
+                                <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
+                            </p>
+                            <a class="btn btn-primary" href="CourseDetails.php?course_id='.$course_id.'">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>';
             }
         }
         ?>
-        
-        <div class="row mt-4">
+    </div>
+
+    <div class="row mt-4">
         <?php 
-        $sql = "SELECT * FROM course LIMIT 3,3";  //3,3 to view next three courses
+        $sql = "SELECT * FROM course LIMIT 3,3";
         $res = $conn->query($sql);
         if ($res->num_rows > 0) {
             while ($row = $res->fetch_assoc()) {
                 $course_id = $row['course_id'];
                 echo '
-                    <div class="col-md-4 mb-4">  <!-- Each card takes up 4 columns on medium screens -->
-                        <div class="card">
-                            <img src='.$row['course_image'].' class="card-img-top" alt="Course" height="200" width="200" />
-                            <div class="card-body">
-                                <h5 class="card-title">' . $row['course_name'] . '</h5>
-                                <p class="card-text">'. $row['course_desc'] .'</p>
-                
-                            </div>
-                            <div class="card-footer d-flex justify-content-between align-items-center">
-                                <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
-                                    <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
-                                    <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
-                                </p>
-                                <a class="btn btn-primary" href="CourseDetails.php? course_id='.$course_id.'">Enroll Now</a>
-                            </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="'.str_replace('..', '.', $row['course_image']).'" class="card-img-top" alt="Course" height="200" />
+                        <div class="card-body">
+                            <h5 class="card-title">' . $row['course_name'] . '</h5>
+                            <p class="card-text">'. $row['course_desc'] .'</p>
                         </div>
-                    </div>'; // End of column div
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
+                                <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
+                                <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
+                            </p>
+                            <a class="btn btn-primary" href="CourseDetails.php?course_id='.$course_id.'">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>';
             }
         }
         ?>
-        </div>
-    </div> <!-- End of row -->
-    
+    </div>
+
     <div class="text-center m-2">
         <a class="btn btn-danger btn-sm" href="Courses.php">View All Courses</a>
     </div>
 </div>
+<!-- Popular Courses Ends -->
 
-<!-- Popular Course Ends -->
-
-
+<!-- Contact Us Section -->
+<?php include('./Contact.php'); ?>
 <!-- End Contact Us -->
- <?php
- include('./Contact.php')
 
- ?>
-
-<!-- End Contact Us -->
-  
-
-<!-- Testimonials -->
- <!-- Carousel wrapper -->
- <div class="testimonial-section">
+<!-- Testimonials Section -->
+<div class="testimonial-section">
     <h2>Student's Feedback</h2>
     <div id="testimonialCarousel" class="carousel slide" data-ride="carousel">
         <div class="carousel-inner">
             <?php 
-            // Using JOIN to fetch stu_image, name, and occ from the student table
             $sql = "SELECT s.stu_name, s.stu_occ, s.stu_img, f.f_content 
                     FROM student AS s 
                     JOIN feedback AS f ON s.stu_id = f.stu_id";
-            
             $res = $conn->query($sql);
             if ($res->num_rows > 0) {
                 $first = true;
                 $count = 0;
-                
                 while ($row = $res->fetch_assoc()) {
                     $s_img = $row['stu_img'];
                     $n_img = str_replace('..', '.', $s_img);
-                    
-                    // Open a new carousel item for every 3 reviews
+
                     if ($count % 3 === 0) {
-                        if ($count > 0) {
-                            echo '</div></div>'; // Close previous carousel item and row divs
-                        }
-                        echo '<div class="carousel-item ' . ($first ? 'active' : '') . '">';
-                        echo '<div class="row">';
+                        if ($count > 0) echo '</div></div>';
+                        echo '<div class="carousel-item ' . ($first ? 'active' : '') . '"><div class="row">';
                         $first = false;
                     }
             ?>
@@ -212,64 +167,48 @@
         </a>
     </div>
 </div>
-
-
-
-
+<!-- End Testimonials -->
 
 <!-- Footer Section -->
- <div class="container-fluid bg-danger">
-    <div class="row text-white text-center p1">
-        <div class="col-sm ">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-facebook"></i>  Facebook</a>
-         </div>
-     <div class="col-sm">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-square-x-twitter"></i>  Twitter</a>
-            </div>
-            <div class="col-sm">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-whatsapp"></i>  Whatsapp</a>
-               </div>
-               <div class="col-sm">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-instagram"></i>  Instagram</a>
-            </div>
+<div class="container-fluid bg-danger">
+    <div class="row text-white text-center p-1">
+        <div class="col-sm">
+            <a class="text-white social-hover" href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+        </div>
+        <div class="col-sm">
+            <a class="text-white social-hover" href="#"><i class="fa-brands fa-square-x-twitter"></i> Twitter</a>
+        </div>
+        <div class="col-sm">
+            <a class="text-white social-hover" href="#"><i class="fa-brands fa-whatsapp"></i> Whatsapp</a>
+        </div>
+        <div class="col-sm">
+            <a class="text-white social-hover" href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        </div>
     </div>
- </div>
-
-
+</div>
 
 <div class="container-fluid p-4" style="background-color:#fff">
-    <div class="container" style="background-color:#fff">
+    <div class="container">
         <div class="row text-center">
             <div class="col-sm">
                 <h5>About Us</h5>
-                <p>MyPathshala is an organization that aims to provide quality courses developed by skilled instructors in such a way 
-                    which is easy to grasp and can help students to excel in their Acacdemics. With Collaboration with Top universities
-                     and organizations.
-                </p>
+                <p>MyPathshala provides quality online courses taught by skilled instructors in a student-friendly manner, helping learners excel in academics through partnerships with top universities and organizations.</p>
             </div>
             <div class="col-sm">
                 <h5>Category</h5>
                 <a class="text-dark" href="#">Web Development</a><br>
-                <a class="text-dark" href="#">Andriod App Development</a><br>
+                <a class="text-dark" href="#">Android App Development</a><br>
                 <a class="text-dark" href="#">Operating Systems</a><br>
                 <a class="text-dark" href="#">Machine Learning</a><br>
                 <a class="text-dark" href="#">Data Structures</a><br>
             </div>
             <div class="col-sm">
                 <h5>Contact Us</h5>
-                <p>MyPathshala Pvt Ltd <br> Near Navy Base <br> Navi Mumbai, Maharashtra
-                <br /><i class="fa-solid fa-phone"></i> +91-6789311122</p>
+                <p>MyPathshala Pvt Ltd <br> Near LPU Hardaspur <br> Phagwara, Punjab <br><i class="fa-solid fa-phone"></i> +91-7366832058</p>
             </div>
         </div>
-
     </div>
+</div>
 
-
-<!-- Footer Setion -->
-
-<?php
-include('./Main/Footer.php');
-?>
-
-<!-- End Footer -->
-
+<!-- Include Footer -->
+<?php include('./Main/Footer.php'); ?>

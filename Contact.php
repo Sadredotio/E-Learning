@@ -14,8 +14,8 @@
     </div>
     <div class="col-md-4 stripe text-white text-center">
         <h4>MyPathshala</h4>
-        <p>MyPathshala, Near Navy Base, Navi Mumbai, Maharashtra  -32145<br />
-        phone: +91-6789311122 <br />
+        <p>MyPathshala, Near LPU, Hardaspur -144411<br />
+        phone: +91-7366832058 </br>
         www.mypathshala.com </p>
 
     </div>
