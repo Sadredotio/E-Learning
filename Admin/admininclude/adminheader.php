@@ -1,3 +1,6 @@
+<?php
+require_once(dirname(dirname(dirname(__FILE__))) . '/includes/path_helper.php');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

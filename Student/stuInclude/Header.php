@@ -1,19 +1,33 @@
 <?php
-include_once(__DIR__ . '../../../dbConnection.php');
-
-if(!isset($_SESSION)){
+// Only start session if not already started
+if (!isset($_SESSION)) {
     session_start();
 }
 
+include_once(__DIR__ . '../../../dbConnection.php');
+
+// Debug session information
+error_log("Header - Current session data: " . print_r($_SESSION, true));
+
 if(isset($_SESSION['is_login'])){
+    if (!isset($_SESSION['stuLogMail'])) {
+        error_log("Header - stuLogMail not set in session");
+        // Redirect to login if session data is incomplete
+        echo "<script> location.href='../../stuLogin.php'; </script>";
+        exit;
+    }
     $stuEmail = $_SESSION['stuLogMail'];
 }
 
 if(isset($stuEmail)){
     $sql = "SELECT stu_img FROM student WHERE stu_email='$stuEmail'";
     $res = $conn->query($sql);
-    $row = $res->fetch_assoc();
-    $stu_img = $row['stu_img'];
+    if ($res && $res->num_rows > 0) {
+        $row = $res->fetch_assoc();
+        $stu_img = $row['stu_img'];
+    } else {
+        error_log("No student image found for email: " . $stuEmail);
+    }
 }
 
 ?>
@@ -59,8 +73,8 @@ if(isset($stuEmail)){
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="myCourse.php">
-                            <i class="fa-duotone fa-solid fa-laptop"></i>
-                            My Course
+                            <i class="fas fa-book"></i>
+                            My Courses
                         </a>
                     </li>
                     <li class="nav-item">

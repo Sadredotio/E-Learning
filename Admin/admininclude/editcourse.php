@@ -149,7 +149,7 @@ if(isset($_REQUEST['requpdate'])){
 
         //Sql to update fields
         $sql= "UPDATE course SET course_id='$cid', course_name='$cname',course_desc='$cdesc',course_author='$cauthor'
-        ,course_image='$cimage',course_duration='$cduration',course_price='$cprice',course_original_price='$coriginalprice'
+        ,course_img='$cimage',course_duration='$cduration',course_price='$cprice',course_original_price='$coriginalprice'
         WHERE course_id='$cid' ";
 
       if($conn->query($sql) == TRUE){
@@ -250,8 +250,8 @@ if(isset($_REQUEST['requpdate'])){
         </div>
         <div class="form-group">
             <label for="course_img">Course Image</label> 
-            <img src="<?php if(isset($row['course_image'])) 
-             {echo $row['course_image']; } ?>" alt="" class="img-thumbnail"/>
+            <img src="<?php if(isset($row['course_img'])) 
+             {echo $row['course_img']; } ?>" alt="" class="img-thumbnail"/>
             <input type="file" class="form-control-file" id="course_img" name="course_img" style="color: red;">
         </div>
         <div class="text-center">

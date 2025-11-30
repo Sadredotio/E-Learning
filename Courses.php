@@ -1,8 +1,13 @@
-
 <!-- Header Section Start & including db file -->
 <?php
- include('./dbConnection.php');
+include('./dbConnection.php');
 include('./Main/Header.php');
+
+// Check if user is logged in
+if (!isset($_SESSION['is_login'])) {
+    echo "<script> location.href='stuLogin.php'; </script>";
+    exit();
+}
 ?>
 <!-- Header Section End -->
 
@@ -28,7 +33,7 @@ include('./Main/Header.php');
                 echo '
                 <div class="col-md-4 mb-4 d-flex">
                     <div class="card w-100">
-                        <img src="'.str_replace('..','.',$row['course_image']).'" class="card-img-top" alt="Course Image">
+                        <img src="'.str_replace('..','.',$row['course_img']).'" class="card-img-top" alt="Course Image">
                         <div class="card-body">
                             <h5 class="card-title">'.$row['course_name'].'</h5>
                             <p class="card-text">'.$row['course_desc'].'</p>

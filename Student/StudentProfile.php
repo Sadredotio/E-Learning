@@ -1,4 +1,5 @@
 <?php
+// Only start session if not already started
 if (!isset($_SESSION)) {
     session_start();
 }
@@ -6,7 +7,16 @@ if (!isset($_SESSION)) {
 include_once(__DIR__ . '/../dbConnection.php');
 include('./stuInclude/Header.php');
 
+// Debug session information
+error_log("Current session data: " . print_r($_SESSION, true));
+
 if (isset($_SESSION['is_login'])) {
+    if (!isset($_SESSION['stuLogMail'])) {
+        error_log("stuLogMail not set in session");
+        // Redirect to login if session data is incomplete
+        echo "<script> location.href='../stuLogin.php'; </script>";
+        exit;
+    }
     $stuEmail = $_SESSION['stuLogMail'];
 } else {
     echo "<script> location.href='../index.php'; </script>";

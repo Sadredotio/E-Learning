@@ -1,3 +1,38 @@
+<?php
+if(!isset($_SESSION)){ 
+    session_start(); 
+}
+
+include('../dbConnection.php');
+include('./adminInclude/header.php');
+
+// Check if admin is logged in
+if(!isset($_SESSION['is_admin_login']) || !isset($_SESSION['adminLogEmail'])){
+    echo "<script> location.href='../index.php'; </script>";
+    exit;
+}
+
+$adminEmail = $_SESSION['adminLogEmail'];
+
+// Count total courses
+$sql = "SELECT COUNT(*) as total_courses FROM course";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
+$total_courses = $row['total_courses'];
+
+// Count total students
+$sql = "SELECT COUNT(*) as total_students FROM student";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
+$total_students = $row['total_students'];
+
+// Count total contacts
+$sql = "SELECT COUNT(*) as total_contacts FROM contact";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
+$total_contacts = $row['total_contacts'];
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,8 +75,8 @@
                             <div class="card text-white bg-danger mb-3" style="max-width: 18rem;">
                                 <div class="card-header">Courses</div>
                                 <div class="card-body">
-                                    <h4 class="card-title">5</h4>
-                                    <a class="btn text-white" href="#">View</a>
+                                    <h4 class="card-title"><?php echo $total_courses; ?></h4>
+                                    <a class="btn text-white" href="courses.php">View</a>
                                 </div>
                             </div>
                         </div>
@@ -49,30 +84,34 @@
                             <div class="card text-white bg-success mb-3" style="max-width: 18rem;">
                                 <div class="card-header">Students</div>
                                 <div class="card-body">
-                                    <h4 class="card-title">25</h4>
+                                    <h4 class="card-title"><?php echo $total_students; ?></h4>
                                     <a class="btn text-white" href="students.php">View</a>
                                 </div>
                             </div>
                         </div>
                         <div class="col-sm-4 mt-5">
-                            <div class="card text-white bg-primary mb-3" style="max-width: 18rem;">
-                                <div class="card-header">Sold</div>
+                            <div class="card text-white bg-info mb-3" style="max-width: 18rem;">
+                                <div class="card-header">Contact Queries</div>
                                 <div class="card-body">
-                                    <h4 class="card-title">3</h4>
-                                    <a class="btn text-white" href="#">View</a>
+                                    <h4 class="card-title"><?php echo $total_contacts; ?></h4>
+                                    <a class="btn text-white" href="contact.php">View</a>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                     <div class="mx-5 mt-5 text-center">
                         <!-- Table -->
                          <p class="bg-dark text-white p-2">Course Ordered</p>
+                         <?php
+                         $sql = "SELECT * FROM courseorder";
+                         $result = $conn->query($sql);
+                         if($result->num_rows > 0){
+                         ?>
                          <table class="table">
                             <thead>
                                 <tr>
-                                    <th scope="col">Order Id</th>
-                                    <th scope="col">Course Id</th>
+                                    <th scope="col">Order ID</th>
+                                    <th scope="col">Course ID</th>
                                     <th scope="col">Student Email</th>
                                     <th scope="col">Order Date</th>
                                     <th scope="col">Amount</th>
@@ -80,17 +119,19 @@
                                 </tr>
                             </thead>    
                         </tbody>    
-                        <tr>
-                            <th scope="row">22</th>
-                            <td>77</td>
-                            <td>ashishishu2002@gmail.com</td>
-                            <td>04/10/2024</td>
-                            <td>1999</td>
-                            <td><button type="submit" class="btn btn-secondary" name="delete" value="Delete"><i class="fas fa-trash-alt"></i></buuton></td>
-                        </tr>
+                        <?php while($row = $result->fetch_assoc()){ 
+                        echo '<tr>';
+                            echo '<th scope="row">'.$row["order_id"].'</th>';
+                            echo '<td>'.$row["course_id"].'</td>';
+                            echo '<td>'.$row["stu_email"].'</td>';
+                            echo '<td>'.$row["order_date"].'</td>';
+                            echo '<td>'.$row["amount"].'</td>';
+                            echo '<td><form action="" method="POST" class="d-inline"><input type="hidden" name="id" value='.$row["co_id"].'><button type="submit" class="btn btn-secondary" name="delete" value="Delete"><i class="far fa-trash-alt"></i></button></form></td>';
+                        echo '</tr>';
+                        } ?>
                     </tbody>
                 </table>
-
+                <?php } ?>
                     </div>
                 </div>
             </div>

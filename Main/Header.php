@@ -3,29 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPathshala</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
     
-    <!-- Bootstrap Css -->
-    <link rel="stylesheet" href="Css/bootstrap.min.css">
-    
-    <!-- Font Awesome Css -->
-    <link rel="stylesheet" href="Css/all.min.css">
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     
     <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&display=swap" rel="stylesheet">
     
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="Css/style.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Css/style.css">
 
-    <title>Elearning</title>
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js"></script>
 </head>
 <body>
 
     <!-- Start Navigation -->
     <nav class="navbar navbar-expand-md navbar-dark pl-5 fixed-top">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">MyPathshala</a>
+            <a class="navbar-brand" href="index.php">MyPathshala</a>
             <span class="navbar-text">Learn and Implement</span>
             
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" 
@@ -37,7 +39,7 @@
                 <!-- Left Side Menu -->
                 <ul class="navbar-nav custom-nav pl-5">
                     <li class="nav-item custom-nav-item">
-                        <a class="nav-link active" href="index.php">Home</a>
+                        <a class="nav-link" href="index.php">Home</a>
                     </li>
                     <li class="nav-item custom-nav-item">
                         <a class="nav-link" href="Courses.php">Courses</a>
@@ -45,18 +47,20 @@
                     <li class="nav-item custom-nav-item">
                         <a class="nav-link" href="Payment.php">Payment Status</a>
                     </li>
-                    <li class="nav-item custom-nav-item">
-                        <a class="nav-link" href="#">Feedback</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.php">Contact</a>
                     </li>
-                    <li class="nav-item custom-nav-item">
-                        <a class="nav-link" href="#">Contact Us</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.php#Students-Feedback">Feedback</a>
                     </li>
                 </ul>
 
                 <!-- Right Side Login/Register -->
                 <ul class="navbar-nav ml-auto">
                     <?php 
-                    session_start();
+                    if (!isset($_SESSION)) {
+                        session_start();
+                    }
                     if(isset($_SESSION['is_login'])){
                         echo '
                         <li class="nav-item custom-nav-item">

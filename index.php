@@ -50,64 +50,71 @@ include('./Main/Header.php');
 <!-- Popular Courses -->
 <div class="container mt-5">
     <h1 class="text-center">Most Bought Courses</h1>
-
-    <div class="row mt-4">
-        <?php 
-        $sql = "SELECT * FROM course LIMIT 3";
-        $res = $conn->query($sql);
-        if ($res->num_rows > 0) {
-            while ($row = $res->fetch_assoc()) {
-                $course_id = $row['course_id'];
-                echo '
-                <div class="col-md-4 mb-4">
-                    <div class="card">
-                        <img src="'.str_replace('..', '.', $row['course_image']).'" class="card-img-top" alt="Course" height="200" />
-                        <div class="card-body">
-                            <h5 class="card-title">' . $row['course_name'] . '</h5>
-                            <p class="card-text">'. $row['course_desc'] .'</p>
+    
+    <?php if(isset($_SESSION['is_login'])) { ?>
+        <div class="row mt-4">
+            <?php 
+            $sql = "SELECT * FROM course LIMIT 3";
+            $res = $conn->query($sql);
+            if ($res->num_rows > 0) {
+                while ($row = $res->fetch_assoc()) {
+                    $course_id = $row['course_id'];
+                    echo '
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <img src="'.str_replace('..', '.', $row['course_img']).'" class="card-img-top" alt="Course" height="200" />
+                            <div class="card-body">
+                                <h5 class="card-title">' . $row['course_name'] . '</h5>
+                                <p class="card-text">'. $row['course_desc'] .'</p>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between align-items-center">
+                                <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
+                                    <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
+                                    <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
+                                </p>
+                                <a class="btn btn-primary" href="CourseDetails.php?course_id='.$course_id.'">Enroll Now</a>
+                            </div>
                         </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
-                                <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
-                                <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
-                            </p>
-                            <a class="btn btn-primary" href="CourseDetails.php?course_id='.$course_id.'">Enroll Now</a>
-                        </div>
-                    </div>
-                </div>';
+                    </div>';
+                }
             }
-        }
-        ?>
-    </div>
+            ?>
+        </div>
 
-    <div class="row mt-4">
-        <?php 
-        $sql = "SELECT * FROM course LIMIT 3,3";
-        $res = $conn->query($sql);
-        if ($res->num_rows > 0) {
-            while ($row = $res->fetch_assoc()) {
-                $course_id = $row['course_id'];
-                echo '
-                <div class="col-md-4 mb-4">
-                    <div class="card">
-                        <img src="'.str_replace('..', '.', $row['course_image']).'" class="card-img-top" alt="Course" height="200" />
-                        <div class="card-body">
-                            <h5 class="card-title">' . $row['course_name'] . '</h5>
-                            <p class="card-text">'. $row['course_desc'] .'</p>
+        <div class="row mt-4">
+            <?php 
+            $sql = "SELECT * FROM course LIMIT 3,3";
+            $res = $conn->query($sql);
+            if ($res->num_rows > 0) {
+                while ($row = $res->fetch_assoc()) {
+                    $course_id = $row['course_id'];
+                    echo '
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <img src="'.str_replace('..', '.', $row['course_img']).'" class="card-img-top" alt="Course" height="200" />
+                            <div class="card-body">
+                                <h5 class="card-title">' . $row['course_name'] . '</h5>
+                                <p class="card-text">'. $row['course_desc'] .'</p>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between align-items-center">
+                                <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
+                                    <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
+                                    <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
+                                </p>
+                                <a class="btn btn-primary" href="CourseDetails.php?course_id='.$course_id.'">Enroll Now</a>
+                            </div>
                         </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <p class="card-text d-inline">Price: <small><del>&#8377; '.$row['course_original_price'].'</del></small>
-                                <span class="font-weight-bolder">&#8377; '.$row['course_price'].'</span><br>
-                                <small class="card-text"><b>Instructor: '.$row['course_author'].'</b></small>
-                            </p>
-                            <a class="btn btn-primary" href="CourseDetails.php?course_id='.$course_id.'">Enroll Now</a>
-                        </div>
-                    </div>
-                </div>';
+                    </div>';
+                }
             }
-        }
-        ?>
-    </div>
+            ?>
+        </div>
+    <?php } else { ?>
+        <div class="text-center mt-4">
+            <h3 class="text-danger">Please login to view our courses</h3>
+            <!-- <a href="#" class="btn btn-primary mt-3" data-toggle="modal" data-target="#stuLoginModal">Login Now</a> -->
+        </div>
+    <?php } ?>
 
     <div class="text-center m-2">
         <a class="btn btn-danger btn-sm" href="Courses.php">View All Courses</a>
@@ -115,12 +122,8 @@ include('./Main/Header.php');
 </div>
 <!-- Popular Courses Ends -->
 
-<!-- Contact Us Section -->
-<?php include('./Contact.php'); ?>
-<!-- End Contact Us -->
-
 <!-- Testimonials Section -->
-<div class="testimonial-section">
+<div class="testimonial-section" id="Students-Feedback">
     <h2>Student's Feedback</h2>
     <div id="testimonialCarousel" class="carousel slide" data-ride="carousel">
         <div class="carousel-inner">
@@ -173,16 +176,16 @@ include('./Main/Header.php');
 <div class="container-fluid bg-danger">
     <div class="row text-white text-center p-1">
         <div class="col-sm">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+            <a class="text-white social-hover" href="https://www.facebook.com/login/"><i class="fa-brands fa-facebook"></i> Facebook</a>
         </div>
         <div class="col-sm">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-square-x-twitter"></i> Twitter</a>
+            <a class="text-white social-hover" href="https://x.com/i/flow/login"><i class="fa-brands fa-square-x-twitter"></i> Twitter</a>
         </div>
         <div class="col-sm">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-whatsapp"></i> Whatsapp</a>
+            <a class="text-white social-hover" href="https://web.whatsapp.com/"><i class="fa-brands fa-whatsapp"></i> Whatsapp</a>
         </div>
         <div class="col-sm">
-            <a class="text-white social-hover" href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a class="text-white social-hover" href="https://www.instagram.com/m.kumar_09?igsh=MWU1YWgwejI3YzB4Nw=="><i class="fa-brands fa-instagram"></i> Instagram</a>
         </div>
     </div>
 </div>

@@ -1,9 +1,43 @@
 <!-- Header Start -->
 <?php
- include('./dbConnection.php');
- include('./Main/Header.php');
- ?>
- <!-- Header End -->
+include('./dbConnection.php');
+include('./Main/Header.php');
+
+// Check if user is logged in
+if (!isset($_SESSION['is_login'])) {
+    echo "<script> location.href='stuLogin.php'; </script>";
+    exit();
+}
+
+// Handle course enrollment
+if(isset($_POST['enroll'])) {
+    $course_id = $_POST['course_id'];
+    $stu_email = $_SESSION['stuLogMail'];
+    
+    // Get student ID
+    $sql = "SELECT stu_id FROM student WHERE stu_email='$stu_email'";
+    $result = $conn->query($sql);
+    $row = $result->fetch_assoc();
+    $stu_id = $row['stu_id'];
+    
+    // Check if already enrolled
+    $check_sql = "SELECT * FROM enrolled_courses WHERE stu_id='$stu_id' AND course_id='$course_id'";
+    $check_result = $conn->query($check_sql);
+    
+    if($check_result->num_rows == 0) {
+        // Enroll the student
+        $enroll_sql = "INSERT INTO enrolled_courses (stu_id, course_id) VALUES ('$stu_id', '$course_id')";
+        if($conn->query($enroll_sql) === TRUE) {
+            echo '<div class="alert alert-success">Successfully enrolled in the course!</div>';
+        } else {
+            echo '<div class="alert alert-danger">Error enrolling in course. Please try again.</div>';
+        }
+    } else {
+        echo '<div class="alert alert-info">You are already enrolled in this course.</div>';
+    }
+}
+?>
+<!-- Header End -->
 
 
 <div class="container-fluid bg-dark">
@@ -25,7 +59,7 @@
     ?>
     <div class="row">
         <div class="col-md-4">
-            <img src=<?php echo $row['course_image'] ?> class="card-img-top" alter="Course" />
+            <img src=<?php echo $row['course_img'] ?> class="card-img-top" alter="Course" />
         </div>
         <div class="col-md-8">
             <div class="card-body">
@@ -34,13 +68,12 @@
                 </h5>
                 <p class="card-text"><?php echo $row['course_desc'] ?></p>
                 <p class="card-text">Course Duration: <b><?php echo $row['course_duration'] ?></b> Days</p>
-                <form action="Checkout.php" method="post">
-                <p class="card-text d-inline">Price: <small><del>&#8377 <?php echo $row['course_original_price'] ?></del></small><span class="font-weight-bolder"> &#8377 <?php echo $row['course_price'] ?><span></p>
-                <input type="hidden" name="id" value="<?php echo $row['course_price'] ?>">
-                <button class="btn btn-primary text-white font-weight-bolder float-right" name="buy">Buy Now</button>
-
-
-               </form>
+                <form action="" method="post">
+                    <input type="hidden" name="course_id" value="<?php echo $row['course_id']; ?>">
+                    <p class="card-text d-inline">Price: <small><del>&#8377 <?php echo $row['course_original_price'] ?></del></small>
+                        <span class="font-weight-bolder"> &#8377 <?php echo $row['course_price'] ?><span></p>
+                    <button type="submit" class="btn btn-primary text-white font-weight-bolder float-right" name="enroll">Enroll Now</button>
+                </form>
             </div>
         </div>
     </div>
